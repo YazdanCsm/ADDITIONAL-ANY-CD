@@ -29,10 +29,12 @@ jobs:
           mkdir -p /tmp/additional-any-cd-project
           tar -xzf /tmp/additional-any-cd.tar.gz -C /tmp/additional-any-cd-project
 
-      - name: Fix malformed launcher XML comment
+      - name: Fix source compilation issues
         shell: bash
         run: |
           sed -i 's/icon later -- this/icon later - this/' /tmp/additional-any-cd-project/app/src/main/res/drawable/ic_launcher_foreground.xml
+          sed -i 's/import retrofit2.converter.kotlinx.serialization.asConverterFactory/import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory/' /tmp/additional-any-cd-project/app/src/main/java/com/additionalany/app/data/remote/NetworkModule.kt
+          sed -i 's/import androidx.compose.material3.PullToRefreshBox/import androidx.compose.material3.pulltorefresh.PullToRefreshBox/' /tmp/additional-any-cd-project/app/src/main/java/com/additionalany/app/ui/screens/home/HomeScreen.kt
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
           ET.parse('/tmp/additional-any-cd-project/app/src/main/res/drawable/ic_launcher_foreground.xml')
