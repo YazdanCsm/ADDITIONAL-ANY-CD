@@ -1,0 +1,6 @@
+<resources>
+    <!-- Minimal base theme: all real theming (3 modes, colors, typography)
+         happens in Compose via ui/theme/Theme.kt. This just prevents the
+         system default (pre-Material) splash flash before Compose draws. -->
+    <style name="Theme.AdditionalAny" parent="android:Theme.Material.NoActionBar" />
+</resources>

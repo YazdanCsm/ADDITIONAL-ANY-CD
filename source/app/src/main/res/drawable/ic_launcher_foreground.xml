@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Simple placeholder "game controller" glyph. Swap for a real brand
+         icon later - this just keeps the project runnable out of the box. -->
+    <path android:fillColor="#8BD8C9"
+        android:pathData="M30,44 h48 a14,14 0 0 1 14,14 v8 a14,14 0 0 1 -14,14 h-48 a14,14 0 0 1 -14,-14 v-8 a14,14 0 0 1 14,-14 z"/>
+    <path android:fillColor="#1C1B2E" android:strokeWidth="4" android:strokeColor="#1C1B2E"
+        android:pathData="M40,52 L40,64 M34,58 L46,58"/>
+    <path android:fillColor="#1C1B2E" android:pathData="M64,54 m-4,0 a4,4 0 1 1 8,0 a4,4 0 1 1 -8,0"/>
+    <path android:fillColor="#1C1B2E" android:pathData="M76,62 m-4,0 a4,4 0 1 1 8,0 a4,4 0 1 1 -8,0"/>
+</vector>
