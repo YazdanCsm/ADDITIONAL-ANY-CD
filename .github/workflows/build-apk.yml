@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: additional-any-cd-apk-${{ github.ref }}
@@ -20,45 +20,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Reassemble source archive
+      - name: Verify canonical Android project
         shell: bash
         run: |
-          cat ADDITIONAL-ANY-CD-source.tar.gz.b64.part2a ADDITIONAL-ANY-CD-source.tar.gz.b64.part2b >> ADDITIONAL-ANY-CD-source.tar.gz.b64
-          base64 --decode ADDITIONAL-ANY-CD-source.tar.gz.b64 > /tmp/additional-any-cd.tar.gz
-          gzip -t /tmp/additional-any-cd.tar.gz
-          mkdir -p /tmp/additional-any-cd-project
-          tar -xzf /tmp/additional-any-cd.tar.gz -C /tmp/additional-any-cd-project
-
-      - name: Fix source compilation issues
-        shell: bash
-        run: |
-          sed -i 's/icon later -- this/icon later - this/' /tmp/additional-any-cd-project/app/src/main/res/drawable/ic_launcher_foreground.xml
-          sed -i 's/import retrofit2.converter.kotlinx.serialization.asConverterFactory/import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory/' /tmp/additional-any-cd-project/app/src/main/java/com/additionalany/app/data/remote/NetworkModule.kt
-          sed -i 's/import androidx.compose.material3.PullToRefreshBox/import androidx.compose.material3.pulltorefresh.PullToRefreshBox/' /tmp/additional-any-cd-project/app/src/main/java/com/additionalany/app/ui/screens/home/HomeScreen.kt
-          python3 - <<'PY'
-          import xml.etree.ElementTree as ET
-          ET.parse('/tmp/additional-any-cd-project/app/src/main/res/drawable/ic_launcher_foreground.xml')
-          PY
-
-      - name: Publish readable project source to repository
-        shell: bash
-        run: |
-          mkdir -p source
-          cp -a /tmp/additional-any-cd-project/. source/
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add source/
-          if ! git diff --cached --quiet; then
-            git commit -m "Add expanded Android project source"
-            git push origin HEAD:main
-          fi
-
-      - name: Verify Android project
-        shell: bash
-        run: |
-          test -f /tmp/additional-any-cd-project/settings.gradle.kts
-          test -f /tmp/additional-any-cd-project/build.gradle.kts
-          test -f /tmp/additional-any-cd-project/app/build.gradle.kts
+          test -f source/settings.gradle.kts
+          test -f source/build.gradle.kts
+          test -f source/app/build.gradle.kts
+          test -f source/app/src/main/AndroidManifest.xml
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -77,13 +45,13 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build debug APK
-        working-directory: /tmp/additional-any-cd-project
+        working-directory: source
         run: gradle :app:assembleDebug --no-daemon
 
       - name: Publish APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ADDITIONAL-ANY-CD-debug-apk
-          path: /tmp/additional-any-cd-project/app/build/outputs/apk/debug/app-debug.apk
+          name: ADDITIONAL-ANY-CD-v3.2.2-debug-apk
+          path: source/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30

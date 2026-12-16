@@ -90,7 +90,7 @@ fun HomeScreen(
                         contentPadding = PaddingValues(12.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        items(state.games, key = { it.id }) { game ->
+                        items(state.games, key = { "${it.store.name}:${it.id}" }) { game ->
                             GameCard(
                                 game = game,
                                 onClick = { selectedGame = game },
@@ -104,8 +104,8 @@ fun HomeScreen(
     }
 
     selectedGame?.let { game ->
-        var details by remember(game.id) { mutableStateOf<GameDetails?>(null) }
-        LaunchedEffect(game.id) {
+        var details by remember(game.store, game.id) { mutableStateOf<GameDetails?>(null) }
+        LaunchedEffect(game.store, game.id) {
             details = viewModel.loadDetails(game)
         }
         GameDetailsSheet(

@@ -87,7 +87,6 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             failed.value = failedSet
             isLoading.value = false
             isRefreshing.value = false
-            prefs.markSeen(games.map { it.id }.toSet())
         }
     }
 

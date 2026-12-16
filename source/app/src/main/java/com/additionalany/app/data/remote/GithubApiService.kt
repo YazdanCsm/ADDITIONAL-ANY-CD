@@ -8,7 +8,7 @@ interface GithubApiService {
     @GET("repos/{owner}/{repo}/releases/latest")
     suspend fun getLatestRelease(
         @Path("owner") owner: String = "YazdanCsm",
-        @Path("repo") repo: String = "-Additional-Any"
+        @Path("repo") repo: String = "ADDITIONAL-ANY-CD"
     ): GithubRelease
 }
 

@@ -15,7 +15,7 @@ import java.util.Locale
 import java.util.TimeZone
 
 sealed class StoreResult {
-    data class Success(val games: List<Game>) : StoreResult()
+    data class Success(val store: Store, val games: List<Game>) : StoreResult()
     data class Blocked(val store: Store, val code: Int) : StoreResult()
     data class Failed(val store: Store, val message: String) : StoreResult()
 }
@@ -59,7 +59,7 @@ class GamesRepository {
                     isUpcoming = activeOffer == null
                 )
             }
-            StoreResult.Success(games)
+            StoreResult.Success(Store.EPIC, games)
         } catch (e: HttpException) {
             if (e.code() == 403 || e.code() == 451) StoreResult.Blocked(Store.EPIC, e.code())
             else StoreResult.Failed(Store.EPIC, e.message())
@@ -85,7 +85,7 @@ class GamesRepository {
                         endDate = null // this endpoint doesn't expose a promo end-time
                     )
                 }
-            StoreResult.Success(games)
+            StoreResult.Success(Store.STEAM, games)
         } catch (e: HttpException) {
             if (e.code() == 403 || e.code() == 451) StoreResult.Blocked(Store.STEAM, e.code())
             else StoreResult.Failed(Store.STEAM, e.message())
@@ -111,7 +111,7 @@ class GamesRepository {
                         endDate = null
                     )
                 }
-            StoreResult.Success(games)
+            StoreResult.Success(Store.GOG, games)
         } catch (e: HttpException) {
             if (e.code() == 403 || e.code() == 451) StoreResult.Blocked(Store.GOG, e.code())
             else StoreResult.Failed(Store.GOG, e.message())

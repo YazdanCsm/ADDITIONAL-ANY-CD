@@ -6,7 +6,7 @@ An Android app built with Kotlin and Jetpack Compose for tracking free games acr
 
 - Free-game tracking across Epic, Steam, and GOG
 - Sorting and store filters
-- New-game and last-chance notifications
+- New-game and last-chance notifications, with per-store first-run baselines and duplicate suppression
 - Live offer countdowns
 - Home-screen widget
 - Store-blocked / VPN warning banner
@@ -41,7 +41,7 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ## Build APK with GitHub Actions
 
-The workflow at `.github/workflows/build-apk.yml` runs on pushes to `main` or `master`, pull requests, and manual dispatches. After a successful run, download the artifact named `ADDITIONAL-ANY-CD-debug-apk` from that workflow run's **Artifacts** section.
+The workflow at `.github/workflows/build-apk.yml` runs on pushes to `main` or `master`, pull requests, and manual dispatches. After a successful run, download the artifact named `ADDITIONAL-ANY-CD-v3.2.2-debug-apk` from that workflow run's **Artifacts** section.
 
 ## Project layout
 
