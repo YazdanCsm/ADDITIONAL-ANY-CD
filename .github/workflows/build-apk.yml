@@ -20,11 +20,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Restore project source archive
+      - name: Reassemble source archive
         shell: bash
         run: |
+          cat ADDITIONAL-ANY-CD-source.tar.gz.b64.part2a ADDITIONAL-ANY-CD-source.tar.gz.b64.part2b >> ADDITIONAL-ANY-CD-source.tar.gz.b64
           base64 --decode ADDITIONAL-ANY-CD-source.tar.gz.b64 > /tmp/additional-any-cd.tar.gz
+          gzip -t /tmp/additional-any-cd.tar.gz
+          tar -tzf /tmp/additional-any-cd.tar.gz | head -30
           tar -xzf /tmp/additional-any-cd.tar.gz
+
+      - name: Verify Android project
+        shell: bash
+        run: |
+          test -f ADDITIONAL-ANY-CD/settings.gradle.kts -o -f ADDITIONAL-ANY-CD/settings.gradle
+          test -f ADDITIONAL-ANY-CD/app/build.gradle.kts -o -f ADDITIONAL-ANY-CD/app/build.gradle
+          ls -la ADDITIONAL-ANY-CD
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
